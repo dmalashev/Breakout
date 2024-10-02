@@ -2,6 +2,18 @@ html {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}
+
+.canvas {
+    background-color: #eee;
+}
+
 .footer {
     display: flex;
     justify-content: space-around;
@@ -33,7 +45,7 @@ html {
 }
 
 .rs-link {
-    width: 80px;
+    width: 60px;
 }
 
 .github-link:hover {
