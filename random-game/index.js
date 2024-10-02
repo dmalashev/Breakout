@@ -9,6 +9,9 @@ const ballRadius = 10;
 let x = canvas.width / 2;
 let y = canvas.height - paddleHeight - ballRadius;
 
+let dx = 2;
+let dy = -2;
+
 const drawPaddle = () => {
     ctx.beginPath();
     ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
@@ -26,8 +29,13 @@ const drawBall = () => {
 }
 
 const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     drawPaddle();
     drawBall();
+
+    x += dx;
+    y += dy;
 
     requestAnimationFrame(draw);
 }
