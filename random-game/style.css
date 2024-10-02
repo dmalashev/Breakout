@@ -24,8 +24,22 @@ html {
     justify-content: space-between;
     align-items: center;
     gap: 5px;
+    transition: 0.5s;
+}
+
+.github-link path{
+    fill: black;
+    transition: 0.5s;
 }
 
 .rs-link {
     width: 80px;
+}
+
+.github-link:hover {
+    color: white;
+}
+
+.github-link:hover path{
+    fill: white;
 }
