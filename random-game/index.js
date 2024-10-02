@@ -12,6 +12,9 @@ let y = canvas.height - paddleHeight - ballRadius;
 let dx = 2;
 let dy = -2;
 
+let isLeftPressed = false;
+let isRightPressed = false;
+
 const drawPaddle = () => {
     ctx.beginPath();
     ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
@@ -45,7 +48,32 @@ const draw = () => {
     x += dx;
     y += dy;
 
+    if (isLeftPressed && paddleX > 0) {
+        paddleX -= 5;
+    } else if (isRightPressed && paddleX < canvas.width - paddleWidth) {
+        paddleX += 5;
+    }
+
     requestAnimationFrame(draw);
 }
+
+const keyDownHandler = (e) => {
+    if (e.keyCode === 37 || e.keyCode === 65) {
+        isLeftPressed = true;
+    } else if (e.keyCode === 39 || e.keyCode === 68) {
+        isRightPressed = true;
+    }
+}
+
+const keyUpHandler = (e) => {
+    if (e.keyCode === 37 || e.keyCode === 65) {
+        isLeftPressed = false;
+    } else if (e.keyCode === 39 || e.keyCode === 68) {
+        isRightPressed = false;
+    }
+}
+
+document.addEventListener('keydown', keyDownHandler);
+document.addEventListener('keyup', keyUpHandler);
 
 draw();
