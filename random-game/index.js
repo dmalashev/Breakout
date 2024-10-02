@@ -34,6 +34,14 @@ const draw = () => {
     drawPaddle();
     drawBall();
 
+    if (x + dx - ballRadius < 0 || x + dx + ballRadius > canvas.width) {
+        dx = -dx;
+    }
+
+    if (y + dy - ballRadius < 0 || y + dy + ballRadius > canvas.height) {
+        dy = -dy;
+    }
+
     x += dx;
     y += dy;
 
