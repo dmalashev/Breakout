@@ -1,6 +1,10 @@
 const canvas = document.querySelector('.canvas');
 const ctx = canvas.getContext('2d');
 
+const modal = document.querySelector('.modal-wrapper');
+const modalText = document.querySelector('.modal-text');
+const tryAgainButton = document.querySelector('.try-again');
+
 const paddleWidth = 60;
 const paddleHeight = 10;
 let paddleX = (canvas.width - paddleWidth) / 2;
@@ -36,6 +40,7 @@ for (let col = 0; col < brickColumns; col++) {
     }
 }
 
+let isPaused = false;
 
 const drawPaddle = () => {
     ctx.beginPath();
@@ -87,9 +92,9 @@ const draw = () => {
     }
 
     if (y + dy + ballRadius > canvas.height) {
-        alert('GAME OVER!');
-        document.location.reload();
-        clearInterval(interval);
+        isPaused = true;
+        modalText.innerHTML = 'YOU FAILED!';
+        modal.classList.remove('disabled');
     }
 
     paddleContact();
@@ -103,8 +108,10 @@ const draw = () => {
     } else if (isRightPressed && paddleX < canvas.width - paddleWidth) {
         paddleX += 5;
     }
-
-    requestAnimationFrame(draw);
+    
+    if (!isPaused) {
+        requestAnimationFrame(draw);
+    }
 }
 
 const paddleContact = () => {
@@ -198,7 +205,16 @@ const keyUpHandler = (e) => {
     }
 }
 
+const reload = () => {
+    isPaused = false;
+    modal.classList.add('disabled');
+
+    document.location.reload();
+    clearInterval(interval);
+}
+
 document.addEventListener('keydown', keyDownHandler);
 document.addEventListener('keyup', keyUpHandler);
+tryAgainButton.addEventListener('click', reload)
 
 draw();
