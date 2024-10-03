@@ -26,7 +26,7 @@ const drawPaddle = () => {
 const drawBall = () => {
     ctx.beginPath();
     ctx.arc(x, y, ballRadius, 0, Math.PI * 2);
-    ctx.fillStyle = '#000';
+    ctx.fillStyle = '#00f';
     ctx.fill();
     ctx.closePath();
 }
@@ -41,9 +41,21 @@ const draw = () => {
         dx = -dx;
     }
 
-    if (y + dy - ballRadius < 0 || y + dy + ballRadius > canvas.height) {
+    if (y + dy - ballRadius < 0) {
+        dy = -dy;
+    } 
+    
+    if (x > paddleX && x < paddleX + paddleWidth && y + dy + ballRadius > canvas.height - paddleHeight) {
         dy = -dy;
     }
+
+    if (y + dy + ballRadius > canvas.height) {
+        alert('GAME OVER!');
+        document.location.reload();
+        clearInterval(interval);
+    }
+
+    paddleContact();
 
     x += dx;
     y += dy;
@@ -55,6 +67,29 @@ const draw = () => {
     }
 
     requestAnimationFrame(draw);
+}
+
+const paddleContact = () => {
+    if ((paddleX < x + ballRadius) && (paddleX + paddleWidth > x - ballRadius)) {
+        let contactX;
+        if (x < paddleX) {
+            contactX = paddleX;
+        } else if (x > paddleX + paddleWidth) {
+            contactX = paddleX + paddleWidth;
+        } else {
+            contactX = x;
+        }
+        const contactY = y + (ballRadius ** 2 - (contactX - x) ** 2) ** (1 / 2);
+
+
+        if (contactY + dy > canvas.height - paddleHeight) {
+            const sinA = (Math.abs(x - contactX)) / ballRadius;
+            const cosA = (1 - sinA ** 2) ** (1 / 2);
+
+            dx = -dx * sinA;
+            dy = -dy * cosA;
+        }
+    }
 }
 
 const keyDownHandler = (e) => {
