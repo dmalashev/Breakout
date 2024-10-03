@@ -15,6 +15,25 @@ let dy = -2;
 let isLeftPressed = false;
 let isRightPressed = false;
 
+const brickRows = 5;
+const brickColumns = 5;
+const brickWidth = 80;
+const brickHeight = 20;
+const brickGap = 10;
+const brickOffsetLeft = 30;
+const brickOffsetTop = 30;
+let bricks = [];
+for (let col = 0; col < brickColumns; col++) {
+    bricks[col] = [];
+    for (let row = 0; row < brickRows; row++) {
+        const brickX = col * (brickWidth + brickGap) + brickOffsetLeft;
+        const brickY = row * (brickHeight + brickGap) + brickOffsetTop;
+
+        bricks[col][row] = { x: brickX, y: brickY, status: 1 }
+    }
+}
+
+
 const drawPaddle = () => {
     ctx.beginPath();
     ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
@@ -31,11 +50,24 @@ const drawBall = () => {
     ctx.closePath();
 }
 
+const drawBricks = () => {
+    for (let col = 0; col < brickColumns; col++) {
+        for (let row = 0; row < brickRows; row++) {
+            ctx.beginPath();
+            ctx.rect(bricks[col][row].x, bricks[col][row].y, brickWidth, brickHeight);
+            ctx.fillStyle = '#000';
+            ctx.fill();
+            ctx.closePath();
+        }
+    }
+}
+
 const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     drawPaddle();
     drawBall();
+    drawBricks();
 
     if (x + dx - ballRadius < 0 || x + dx + ballRadius > canvas.width) {
         dx = -dx;
