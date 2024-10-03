@@ -9,6 +9,9 @@ const ballRadius = 10;
 let x = canvas.width / 2;
 let y = canvas.height - paddleHeight - ballRadius;
 
+let ballSpeed = 3;
+let sinA = (2) ** (1 / 2) / 2;
+let cosA = (2) ** (1 / 2) / 2;
 let dx = 2;
 let dy = -2;
 
@@ -53,11 +56,13 @@ const drawBall = () => {
 const drawBricks = () => {
     for (let col = 0; col < brickColumns; col++) {
         for (let row = 0; row < brickRows; row++) {
-            ctx.beginPath();
-            ctx.rect(bricks[col][row].x, bricks[col][row].y, brickWidth, brickHeight);
-            ctx.fillStyle = '#000';
-            ctx.fill();
-            ctx.closePath();
+            if (bricks[col][row].status === 1) {
+                ctx.beginPath();
+                ctx.rect(bricks[col][row].x, bricks[col][row].y, brickWidth, brickHeight);
+                ctx.fillStyle = '#000';
+                ctx.fill();
+                ctx.closePath();
+            }
         }
     }
 }
@@ -88,6 +93,7 @@ const draw = () => {
     }
 
     paddleContact();
+    collisionDetection();
 
     x += dx;
     y += dy;
@@ -104,6 +110,7 @@ const draw = () => {
 const paddleContact = () => {
     if ((paddleX < x + ballRadius) && (paddleX + paddleWidth > x - ballRadius)) {
         let contactX;
+
         if (x < paddleX) {
             contactX = paddleX;
         } else if (x > paddleX + paddleWidth) {
@@ -111,15 +118,66 @@ const paddleContact = () => {
         } else {
             contactX = x;
         }
+
         const contactY = y + (ballRadius ** 2 - (contactX - x) ** 2) ** (1 / 2);
 
-
         if (contactY + dy > canvas.height - paddleHeight) {
-            const sinA = (Math.abs(x - contactX)) / ballRadius;
-            const cosA = (1 - sinA ** 2) ** (1 / 2);
+            sinA = (Math.abs(x - contactX)) / ballRadius;
+            cosA = (1 - sinA ** 2) ** (1 / 2);
 
-            dx = -dx * sinA;
-            dy = -dy * cosA;
+            dx = -ballSpeed * sinA;
+            dy = -ballSpeed * cosA;
+        }
+    }
+}
+
+const collisionDetection = () => {
+    for (let col = 0; col < brickColumns; col++) {
+        for (let row = 0; row < brickRows; row++) {
+            const brick = bricks[col][row];
+
+            if (brick.status === 1) {
+                if (
+                    (brick.x < x + ballRadius) && 
+                    (brick.x + brickWidth > x - ballRadius) &&
+                    (brick.y < y + ballRadius) &&
+                    (brick.y + brickHeight > y - ballRadius)
+            ) {
+                    let contactX;
+                    
+                    if (x < brick.x) {
+                        contactX = brick.x;
+                    } else if (x > brick.x + brickWidth) {
+                        contactX = brick.x + brickWidth;
+                    } else {
+                        contactX = x;
+                    }
+    
+                    let contactY;
+                    
+                    if (y < brick.y) {
+                        contactY = brick.y;
+                    } else if (y > brick.y + brickHeight) {
+                        contactY = brick.y + brickHeight;
+                    } else {
+                        contactY = y;
+                    }
+    
+                    if (contactX === x) {
+                        dy = -dy;
+                    } else if (contactY == y) {
+                        dx = -dx;
+                    } else {
+                        sinA = (Math.abs(x - contactX)) / ballRadius;
+                        cosA = (1 - sinA ** 2) ** (1 / 2);
+    
+                        dx = -ballSpeed * sinA;
+                        dy = -ballSpeed * cosA;
+                    }
+    
+                    brick.status = 0;
+                }
+            }
         }
     }
 }
