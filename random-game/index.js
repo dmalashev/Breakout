@@ -13,11 +13,11 @@ const ballRadius = 10;
 let x = canvas.width / 2;
 let y = canvas.height - paddleHeight - ballRadius;
 
-let ballSpeed = 3;
+let ballSpeed = 5;
 let sinA = (2) ** (1 / 2) / 2;
 let cosA = (2) ** (1 / 2) / 2;
-let dx = 2;
-let dy = -2;
+let dx = ballSpeed * sinA;
+let dy = -ballSpeed * cosA;
 
 let isLeftPressed = false;
 let isRightPressed = false;
@@ -41,6 +41,8 @@ for (let col = 0; col < brickColumns; col++) {
 }
 
 let isPaused = false;
+
+let score = 0;
 
 const drawPaddle = () => {
     ctx.beginPath();
@@ -72,12 +74,19 @@ const drawBricks = () => {
     }
 }
 
+const drawScore = () => {
+    ctx.font = 'bold 16px Arial';
+    ctx.fillStyle = '#000';
+    ctx.fillText('Score: ' + score, 8, 20);
+}
+
 const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     drawPaddle();
     drawBall();
     drawBricks();
+    drawScore();
 
     if (x + dx - ballRadius < 0 || x + dx + ballRadius > canvas.width) {
         dx = -dx;
@@ -183,6 +192,15 @@ const collisionDetection = () => {
                     }
     
                     brick.status = 0;
+
+                    score++;
+                    if (score === brickRows * brickColumns) {
+                        dx = 0;
+                        dy = 0;
+
+                        modalText.innerHTML = 'YOU WIN!';
+                        modal.classList.remove('disabled');
+                    }
                 }
             }
         }
