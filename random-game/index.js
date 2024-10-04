@@ -4,6 +4,7 @@ const ctx = canvas.getContext('2d');
 const modal = document.querySelector('.modal-wrapper');
 const modalText = document.querySelector('.modal-text');
 const tryAgainButton = document.querySelector('.try-again');
+const pauseModal = document.querySelector('.pause');
 
 const paddleWidth = 60;
 const paddleHeight = 10;
@@ -236,6 +237,11 @@ const keyDownHandler = (e) => {
     } else if (e.keyCode === 39 || e.keyCode === 68) {
         isRightPressed = true;
     }
+
+    if (e.keyCode === 80) {
+        isPaused = true;
+        pauseModal.classList.remove('disabled');
+    }
 }
 
 const keyUpHandler = (e) => {
@@ -254,8 +260,15 @@ const reload = () => {
     clearInterval(interval);
 }
 
+const offPause = () => {
+    isPaused = false
+    pauseModal.classList.add('disabled');
+    draw();
+}
+
 document.addEventListener('keydown', keyDownHandler);
 document.addEventListener('keyup', keyUpHandler);
-tryAgainButton.addEventListener('click', reload)
+tryAgainButton.addEventListener('click', reload);
+pauseModal.addEventListener('click', offPause);
 
 draw();
