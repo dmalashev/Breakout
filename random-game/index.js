@@ -58,7 +58,7 @@ const drawPaddle = () => {
 const drawBall = () => {
     ctx.beginPath();
     ctx.arc(x, y, ballRadius, 0, Math.PI * 2);
-    ctx.fillStyle = '#00f';
+    ctx.fillStyle = '#000';
     ctx.fill();
     ctx.closePath();
 }
