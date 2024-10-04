@@ -44,6 +44,8 @@ let isPaused = false;
 
 let score = 0;
 
+let lives = 3;
+
 const drawPaddle = () => {
     ctx.beginPath();
     ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
@@ -80,6 +82,12 @@ const drawScore = () => {
     ctx.fillText('Score: ' + score, 8, 20);
 }
 
+const drawLives = () => {
+    ctx.font = 'bold 16px Arial';
+    ctx.fillStyle = '#000';
+    ctx.fillText('Lives: ' + lives, 430, 20);
+}
+
 const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -87,6 +95,7 @@ const draw = () => {
     drawBall();
     drawBricks();
     drawScore();
+    drawLives();
 
     if (x + dx - ballRadius < 0 || x + dx + ballRadius > canvas.width) {
         dx = -dx;
@@ -101,9 +110,23 @@ const draw = () => {
     }
 
     if (y + dy + ballRadius > canvas.height) {
-        isPaused = true;
-        modalText.innerHTML = 'YOU FAILED!';
-        modal.classList.remove('disabled');
+        lives--;
+        if (lives <= 0) {
+            drawLives();
+
+            isPaused = true;
+            modalText.innerHTML = 'YOU FAILED!';
+            modal.classList.remove('disabled');
+        } else {
+            x = canvas.width / 2;
+            y = canvas.height - paddleHeight - ballRadius;
+            sinA = (2) ** (1 / 2) / 2;
+            cosA = (2) ** (1 / 2) / 2;
+            dx = ballSpeed * sinA;
+            dy = -ballSpeed * cosA;
+
+            paddleX = (canvas.width - paddleWidth) / 2;
+        }
     }
 
     paddleContact();
