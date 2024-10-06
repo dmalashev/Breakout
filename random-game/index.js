@@ -5,6 +5,7 @@ const modal = document.querySelector('.modal-wrapper');
 const modalText = document.querySelector('.modal-text');
 const tryAgainButton = document.querySelector('.try-again');
 const pauseModal = document.querySelector('.pause');
+const resultsTable = document.querySelector('.results-table');
 
 const paddleWidth = 60;
 const paddleHeight = 10;
@@ -23,7 +24,7 @@ let dy = -ballSpeed * cosA;
 let isLeftPressed = false;
 let isRightPressed = false;
 
-const brickRows = 5;
+const brickRows = 1;
 const brickColumns = 5;
 const brickWidth = 80;
 const brickHeight = 20;
@@ -44,8 +45,14 @@ for (let col = 0; col < brickColumns; col++) {
 let isPaused = false;
 
 let score = 0;
-
 let lives = 3;
+
+if (localStorage.length > 0) {
+    for (let i = 0; i < localStorage.length; i++) {
+        let player = localStorage.key(i);
+        resultsTable.innerHTML = `<div>${player} ${localStorage.getItem(player)}</div>`;
+    }
+}
 
 const drawPaddle = () => {
     ctx.beginPath();
@@ -218,12 +225,26 @@ const collisionDetection = () => {
                     brick.status = 0;
 
                     score++;
-                    if (score === brickRows * brickColumns) {
-                        dx = 0;
-                        dy = 0;
+                    if (score % (brickRows * brickColumns) === 0) {
+                        // dx = 0;
+                        // dy = 0;
 
-                        modalText.innerHTML = 'YOU WIN!';
-                        modal.classList.remove('disabled');
+                        // modalText.innerHTML = 'YOU WIN!';
+                        // modal.classList.remove('disabled');
+
+                        for (let col = 0; col < brickColumns; col++) {
+                            for (let row = 0; row < brickRows; row++) {
+                                bricks[col][row].status = 1;
+                            }
+                        }
+
+                        x = canvas.width / 2;
+                        y = canvas.height - paddleHeight - ballRadius;
+
+                        sinA = (2) ** (1 / 2) / 2;
+                        cosA = (2) ** (1 / 2) / 2;
+                        dx = ballSpeed * sinA;
+                        dy = -ballSpeed * cosA;
                     }
                 }
             }
