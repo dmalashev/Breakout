@@ -8,9 +8,16 @@ html {
     align-items: center;
     width: 100vw;
     height: 100vh;
+    gap: 20px;
 }
 
 .canvas {
+    background-color: #eee;
+}
+
+.results-table {
+    width: 500px;
+    height: 600px;
     background-color: #eee;
 }
 
