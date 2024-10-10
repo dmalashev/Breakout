@@ -105,7 +105,8 @@ for (let i = 1; i < localStorage.length; i++) {
 
 for (let i = 0; i < structuredTable.length; i++) {
     const tableItem = document.createElement('div');
-    tableItem.innerHTML = `${structuredTable[i].name} ${structuredTable[i].score}`;
+    tableItem.classList.add('table-item');
+    tableItem.innerHTML = `<span>${structuredTable[i].name}</span> <span>${structuredTable[i].score}</span>`;
     resultsTable.append(tableItem);
 }
 

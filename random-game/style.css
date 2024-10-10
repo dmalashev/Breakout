@@ -19,6 +19,15 @@ html {
     width: 500px;
     height: 600px;
     background-color: #eee;
+    box-sizing: border-box;
+    padding: 20px 30px;
+}
+
+.table-item {
+    font-size: 30px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
 }
 
 .footer {
