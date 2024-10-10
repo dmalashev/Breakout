@@ -51,7 +51,7 @@ const maxTableSize = 10;
 
 if (localStorage.length === 0) {
     for (i = 0; i < maxTableSize; i++) {
-        localStorage.setItem(i, `---;${i}`);
+        localStorage.setItem(i, `---;0`);
     }
 }
 
@@ -61,7 +61,7 @@ let structuredTable = [];
 // zero iteration
 let itemData = localStorage.getItem(localStorage.key(0)).split(';');
 let playersName = itemData[0];
-let playersScore = itemData[1];
+let playersScore = Number(itemData[1]);
 structuredTable.push({ id: localStorage.key(0), name: playersName, score: playersScore});
 
 // other iterations
@@ -70,7 +70,7 @@ for (let i = 1; i < localStorage.length; i++) {
 
     itemData = localStorage.getItem(localId).split(';');
     playersName = itemData[0];
-    playersScore = itemData[1];
+    playersScore = Number(itemData[1]);
 
     let j = 0;
     while (playersScore < structuredTable[j].score) {
@@ -97,7 +97,7 @@ for (let i = 1; i < localStorage.length; i++) {
     for (let l = 0; l < helpArray.length; l++) {
         const itemId = helpArray[l];
         const itemName = localStorage.getItem(itemId).split(';')[0];
-        const itemScore = localStorage.getItem(itemId).split(';')[1];
+        const itemScore = Number(localStorage.getItem(itemId).split(';')[1]);
 
         structuredTable.push({ id: itemId, name: itemName, score: itemScore});
     }
@@ -188,18 +188,39 @@ const draw = () => {
             if (localStorage.length < maxTableSize) {
                 isRecord = true;
             } else {
-                for (i = 0; i < localStorage.length; i++) {
-                    let tableItem = localStorage.key(i)
-                    if (score > localStorage.getItem(tableItem)) {
+                for (i = 0; i < structuredTable.length; i++) {
+                    if (score > structuredTable[i].score) {
                         isRecord = true;
                     }
                 }
             }
 
             if (isRecord) {
-                const name  = 'AAS';
+                const name  = 'SAS';
                 
-                localStorage.setItem(name, score);
+                if (localStorage.length < maxTableSize) {
+                    let i = 0;
+
+                    while (!(localStorage.getItem(`${i}`) === null)) {
+                        i++;
+                    }
+
+                    localStorage.setItem(i, `${name};${score}`);
+                } else {
+                    let isInTable = false;
+
+                    for (let i = 0; i < structuredTable.length; i++) {
+                        if (structuredTable[i].name === name && structuredTable[i].score === score) {
+                            isInTable = true;
+                        }
+                    }
+
+                    if (!isInTable) {
+                        const leastId = structuredTable[structuredTable.length - 1].id;
+                        localStorage.removeItem(leastId);
+                        localStorage.setItem(leastId, `${name};${score}`);
+                    }
+                }
             }
         
         } else {
