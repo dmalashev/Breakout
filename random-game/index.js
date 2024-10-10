@@ -47,11 +47,66 @@ let isPaused = false;
 let score = 0;
 let lives = 3;
 
-if (localStorage.length > 0) {
-    for (let i = 0; i < localStorage.length; i++) {
-        let player = localStorage.key(i);
-        resultsTable.innerHTML = `<div>${player} ${localStorage.getItem(player)}</div>`;
+const maxTableSize = 10;
+
+if (localStorage.length === 0) {
+    for (i = 0; i < maxTableSize; i++) {
+        localStorage.setItem(i, `---;${i}`);
     }
+}
+
+let structuredTable = [];
+
+
+// zero iteration
+let itemData = localStorage.getItem(localStorage.key(0)).split(';');
+let playersName = itemData[0];
+let playersScore = itemData[1];
+structuredTable.push({ id: localStorage.key(0), name: playersName, score: playersScore});
+
+// other iterations
+for (let i = 1; i < localStorage.length; i++) {
+    let localId = localStorage.key(i);
+
+    itemData = localStorage.getItem(localId).split(';');
+    playersName = itemData[0];
+    playersScore = itemData[1];
+
+    let j = 0;
+    while (playersScore < structuredTable[j].score) {
+        j++;
+        if (j >= structuredTable.length) {
+            break;
+        }
+    }
+
+    let helpArray = [];
+
+    for (let k = 0; k <= j - 1; k++) {
+        helpArray.push(structuredTable[k].id);
+    }
+
+    helpArray.push(localId);
+
+    for (let k = j; k < structuredTable.length; k++) {
+        helpArray.push(structuredTable[k].id);
+    }
+
+    structuredTable = [];
+
+    for (let l = 0; l < helpArray.length; l++) {
+        const itemId = helpArray[l];
+        const itemName = localStorage.getItem(itemId).split(';')[0];
+        const itemScore = localStorage.getItem(itemId).split(';')[1];
+
+        structuredTable.push({ id: itemId, name: itemName, score: itemScore});
+    }
+}
+
+for (let i = 0; i < structuredTable.length; i++) {
+    const tableItem = document.createElement('div');
+    tableItem.innerHTML = `${structuredTable[i].name} ${structuredTable[i].score}`;
+    resultsTable.append(tableItem);
 }
 
 const drawPaddle = () => {
@@ -123,8 +178,29 @@ const draw = () => {
             drawLives();
 
             isPaused = true;
-            modalText.innerHTML = 'YOU FAILED!';
+            // modalText.innerHTML = 'YOU FAILED!';
+            modalText.innerHTML = `Your score: ${score}`;
             modal.classList.remove('disabled');
+
+            let isRecord = false;
+
+            if (localStorage.length < maxTableSize) {
+                isRecord = true;
+            } else {
+                for (i = 0; i < localStorage.length; i++) {
+                    let tableItem = localStorage.key(i)
+                    if (score > localStorage.getItem(tableItem)) {
+                        isRecord = true;
+                    }
+                }
+            }
+
+            if (isRecord) {
+                const name  = 'AAS';
+                
+                localStorage.setItem(name, score);
+            }
+        
         } else {
             x = canvas.width / 2;
             y = canvas.height - paddleHeight - ballRadius;
