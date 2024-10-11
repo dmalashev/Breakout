@@ -11,6 +11,10 @@ html {
     gap: 20px;
 }
 
+.canvas-wrapper {
+    position: relative;
+}
+
 .canvas {
     background-color: #eee;
 }
