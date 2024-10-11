@@ -100,6 +100,24 @@ html {
     font-size: 50px;
 }
 
+.enter-name {
+    font-weight: bold;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.enter-name.disabled {
+    display: none;
+}
+
+.name-input {
+    font-weight: bold;
+    font-size: 20px;
+}
+
 .try-again {
     font-weight: bold;
     font-size: 30px;
@@ -115,6 +133,12 @@ html {
 .try-again:hover {
     background-color: white;
     color: black;
+}
+
+.try-again:disabled {
+    color: black;
+    background-color: gray;
+    cursor: default;
 }
 
 .modal-wrapper.disabled {

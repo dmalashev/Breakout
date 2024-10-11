@@ -15,7 +15,11 @@
 
         <div class="modal-wrapper disabled">
             <div class="modal">
-                <div class="modal-text">YOU WIN!</div>
+                <div class="modal-text"></div>
+                <div class="enter-name disabled">
+                    Enter your name
+                    <input class="name-input" type="text" maxlength="15" onkeyup="this.value = this.value.replace(';', '');">
+                </div>
                 <button class="try-again">Try again</button>
             </div>
         </div>

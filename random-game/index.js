@@ -3,6 +3,8 @@ const ctx = canvas.getContext('2d');
 
 const modal = document.querySelector('.modal-wrapper');
 const modalText = document.querySelector('.modal-text');
+const enterName = document.querySelector('.enter-name');
+const nameInput = document.querySelector('.name-input');
 const tryAgainButton = document.querySelector('.try-again');
 const pauseModal = document.querySelector('.pause');
 const resultsTable = document.querySelector('.results-table');
@@ -57,6 +59,7 @@ if (localStorage.length === 0) {
 
 let structuredTable = [];
 
+let isRecord = false;
 
 // zero iteration
 let itemData = localStorage.getItem(localStorage.key(0)).split(';');
@@ -183,7 +186,7 @@ const draw = () => {
             modalText.innerHTML = `Your score: ${score}`;
             modal.classList.remove('disabled');
 
-            let isRecord = false;
+            isRecord = false;
 
             if (localStorage.length < maxTableSize) {
                 isRecord = true;
@@ -196,33 +199,12 @@ const draw = () => {
             }
 
             if (isRecord) {
-                const name  = 'SAS';
-                
-                if (localStorage.length < maxTableSize) {
-                    let i = 0;
+                enterName.classList.remove('disabled');
 
-                    while (!(localStorage.getItem(`${i}`) === null)) {
-                        i++;
-                    }
-
-                    localStorage.setItem(i, `${name};${score}`);
-                } else {
-                    let isInTable = false;
-
-                    for (let i = 0; i < structuredTable.length; i++) {
-                        if (structuredTable[i].name === name && structuredTable[i].score === score) {
-                            isInTable = true;
-                        }
-                    }
-
-                    if (!isInTable) {
-                        const leastId = structuredTable[structuredTable.length - 1].id;
-                        localStorage.removeItem(leastId);
-                        localStorage.setItem(leastId, `${name};${score}`);
-                    }
+                if (nameInput.value === '') {
+                    tryAgainButton.disabled = true;
                 }
             }
-        
         } else {
             x = canvas.width / 2;
             y = canvas.height - paddleHeight - ballRadius;
@@ -372,6 +354,34 @@ const keyUpHandler = (e) => {
 }
 
 const reload = () => {
+    if (isRecord) {
+        const name = nameInput.value;
+        
+        if (localStorage.length < maxTableSize) {
+            let i = 0;
+
+            while (!(localStorage.getItem(`${i}`) === null)) {
+                i++;
+            }
+
+            localStorage.setItem(i, `${name};${score}`);
+        } else {
+            let isInTable = false;
+
+            for (let i = 0; i < structuredTable.length; i++) {
+                if (structuredTable[i].name === name && structuredTable[i].score === score) {
+                    isInTable = true;
+                }
+            }
+
+            if (!isInTable) {
+                const leastId = structuredTable[structuredTable.length - 1].id;
+                localStorage.removeItem(leastId);
+                localStorage.setItem(leastId, `${name};${score}`);
+            }
+        }
+    }
+
     isPaused = false;
     modal.classList.add('disabled');
 
@@ -383,6 +393,16 @@ const offPause = () => {
     isPaused = false
     pauseModal.classList.add('disabled');
     draw();
+}
+
+nameInput.oninput = (e) => {
+    if (e.data !== ';') {
+        if (nameInput.value === '') {
+            tryAgainButton.disabled = true;
+        } else {
+            tryAgainButton.disabled = false;
+        }
+    }
 }
 
 document.addEventListener('keydown', keyDownHandler);
