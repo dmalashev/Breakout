@@ -155,6 +155,18 @@ const drawLives = () => {
     ctx.fillText('Lives: ' + lives, 430, 20);
 }
 
+const blinking = () => {
+    // ctx.clearRect(x - ballRadius, y - ballRadius, 2 * ballRadius, 2 * ballRadius);
+    ctx.clearRect(0, 20, canvas.width, canvas.height - 20);
+    ctx.clearRect(400, 0, 100, 20);
+    setTimeout(() => {
+        drawBall();
+        drawPaddle();
+        drawBricks();
+        drawLives();
+    }, 500);
+}
+
 const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -178,43 +190,62 @@ const draw = () => {
 
     if (y + dy + ballRadius > canvas.height) {
         lives--;
-        if (lives <= 0) {
-            drawLives();
 
-            isPaused = true;
-            // modalText.innerHTML = 'YOU FAILED!';
-            modalText.innerHTML = `Your score: ${score}`;
-            modal.classList.remove('disabled');
+        isPaused = true;
+        let onBlink = setInterval(blinking, 1000);
+        setTimeout(() => {
+            clearInterval(onBlink);
+            isPaused = false;
 
-            isRecord = false;
-
-            if (localStorage.length < maxTableSize) {
-                isRecord = true;
-            } else {
-                for (i = 0; i < structuredTable.length; i++) {
-                    if (score > structuredTable[i].score) {
-                        isRecord = true;
+            if (lives <= 0) {
+                drawLives();
+    
+                isPaused = true;
+                // modalText.innerHTML = 'YOU FAILED!';
+                modalText.innerHTML = `Your score: ${score}`;
+                modal.classList.remove('disabled');
+    
+                isRecord = false;
+    
+                if (localStorage.length < maxTableSize) {
+                    isRecord = true;
+                } else {
+                    for (i = 0; i < structuredTable.length; i++) {
+                        if (score > structuredTable[i].score) {
+                            isRecord = true;
+                        }
                     }
                 }
-            }
-
-            if (isRecord) {
-                enterName.classList.remove('disabled');
-
-                if (nameInput.value === '') {
-                    tryAgainButton.disabled = true;
+    
+                if (isRecord) {
+                    enterName.classList.remove('disabled');
+    
+                    if (nameInput.value === '') {
+                        tryAgainButton.disabled = true;
+                    }
                 }
-            }
-        } else {
-            x = canvas.width / 2;
-            y = canvas.height - paddleHeight - ballRadius;
-            sinA = (2) ** (1 / 2) / 2;
-            cosA = (2) ** (1 / 2) / 2;
-            dx = ballSpeed * sinA;
-            dy = -ballSpeed * cosA;
+            } else {
+                x = canvas.width / 2;
+                y = canvas.height - paddleHeight - ballRadius;
+                sinA = (2) ** (1 / 2) / 2;
+                cosA = (2) ** (1 / 2) / 2;
+                dx = ballSpeed * sinA;
+                dy = -ballSpeed * cosA;
+    
+                paddleX = (canvas.width - paddleWidth) / 2;
 
-            paddleX = (canvas.width - paddleWidth) / 2;
+                setTimeout(draw, 1000);
+                // draw();
+            }
+            
+            
+        }, 3000);
+
+        if (isPaused) {
+            return 0;
         }
+
+        
     }
 
     paddleContact();
