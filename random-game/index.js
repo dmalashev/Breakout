@@ -367,6 +367,10 @@ const collisionDetection = () => {
                     deletedBricks++;
                     scoreFactor++;
 
+                    ballSpeed *= 1.01;
+                    dx *= 1.01;
+                    dy *= 1.01;
+
                     if (deletedBricks % (brickRows * brickColumns) === 0) {
                         for (let col = 0; col < brickColumns; col++) {
                             for (let row = 0; row < brickRows; row++) {
