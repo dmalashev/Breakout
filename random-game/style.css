@@ -67,6 +67,11 @@ html {
     font-weight: bold;
     display: flex;
     justify-content: space-between;
+    gap: 10px;
+}
+
+.item-name {
+    overflow: hidden;
 }
 
 .footer {
