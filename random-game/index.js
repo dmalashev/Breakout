@@ -27,7 +27,7 @@ let dy = -ballSpeed * cosA;
 let isLeftPressed = false;
 let isRightPressed = false;
 
-const brickRows = 1;
+const brickRows = 5;
 const brickColumns = 5;
 const brickWidth = 80;
 const brickHeight = 20;
