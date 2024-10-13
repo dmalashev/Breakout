@@ -7,8 +7,10 @@ html {
     justify-content: center;
     align-items: center;
     width: 100vw;
-    height: 100vh;
+    /* height: 100vh; */
     gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
 }
 
 .results-table, .manual {
@@ -17,6 +19,7 @@ html {
     background-color: #eee;
     box-sizing: border-box;
     padding: 20px 30px;
+    flex-shrink: 0;
 }
 
 .manual {
@@ -52,6 +55,7 @@ html {
 
 .canvas-wrapper {
     position: relative;
+    flex-shrink: 0;
 }
 
 .canvas {
@@ -74,9 +78,9 @@ html {
     box-sizing: border-box;
     background-color: #f5af36;
     padding: 10px;
-    position: absolute;
+    /* position: absolute;
     left: 0;
-    bottom: 0;
+    bottom: 0; */
     width: 100%;
 }
 
@@ -232,4 +236,22 @@ html {
     box-sizing: border-box;
     padding: 5px 10px;
     border-radius: 10px;
+}
+
+@media (min-width: 1581px) {
+    .main {
+        height: 100vh;
+    }
+
+    .footer {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+    }
+}
+
+@media (max-width: 1580px) {
+    .canvas-wrapper {
+        order: -1;
+    }
 }
