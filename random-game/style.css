@@ -6,7 +6,7 @@ html {
     text-align: center;
     padding: 15px;
     font-size: 70px;
-    font-weight: bold;
+    font-weight: 900;
     background-color: #f5af36;
 }
 
@@ -36,7 +36,7 @@ html {
     gap: 20px;  
 }
 
-.manual-main-heading {
+.chapter-main-heading {
     text-align: center;
     font-size: 50px;
     font-weight: bold;
@@ -68,6 +68,12 @@ html {
 
 .canvas {
     background-color: #eee;
+}
+
+.results-table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .table-item {
