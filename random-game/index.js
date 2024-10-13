@@ -7,6 +7,7 @@ const enterName = document.querySelector('.enter-name');
 const nameInput = document.querySelector('.name-input');
 const tryAgainButton = document.querySelector('.try-again');
 const pauseModal = document.querySelector('.pause');
+const startModal = document.querySelector('.start');
 const resultsTable = document.querySelector('.results-table');
 
 const paddleWidth = 60;
@@ -46,6 +47,8 @@ for (let col = 0; col < brickColumns; col++) {
 
 let isPaused = false;
 
+let onGame = false;
+
 let score = 0;
 let lives = 3;
 
@@ -60,6 +63,8 @@ if (localStorage.length === 0) {
 let structuredTable = [];
 
 let isRecord = false;
+
+
 
 // zero iteration
 let itemData = localStorage.getItem(localStorage.key(0)).split(';');
@@ -370,9 +375,21 @@ const keyDownHandler = (e) => {
         isRightPressed = true;
     }
 
-    if (e.keyCode === 80) {
-        isPaused = true;
-        pauseModal.classList.remove('disabled');
+    if (e.keyCode === 80 && onGame) {
+        if (!isPaused) {
+            isPaused = true;
+            pauseModal.classList.remove('disabled');
+        } else {
+            isPaused = false
+            pauseModal.classList.add('disabled');
+            draw();
+        }
+    }
+
+    if (e.keyCode === 83 && !onGame) {
+        startModal.classList.add('disabled');
+        onGame = true;
+        draw();
     }
 }
 
@@ -420,12 +437,6 @@ const reload = () => {
     clearInterval(interval);
 }
 
-const offPause = () => {
-    isPaused = false
-    pauseModal.classList.add('disabled');
-    draw();
-}
-
 nameInput.oninput = (e) => {
     if (e.data !== ';') {
         if (nameInput.value === '') {
@@ -439,6 +450,7 @@ nameInput.oninput = (e) => {
 document.addEventListener('keydown', keyDownHandler);
 document.addEventListener('keyup', keyUpHandler);
 tryAgainButton.addEventListener('click', reload);
-pauseModal.addEventListener('click', offPause);
 
-draw();
+drawPaddle();
+drawBall();
+drawBricks();
