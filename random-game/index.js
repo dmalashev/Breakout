@@ -1,3 +1,7 @@
+// 1. VARIABLE DECLARATIONS
+
+// 1.1. PAGE ELEMENTS
+
 const canvas = document.querySelector('.canvas');
 const ctx = canvas.getContext('2d');
 
@@ -10,9 +14,16 @@ const pauseModal = document.querySelector('.pause');
 const startModal = document.querySelector('.start');
 const resultsTable = document.querySelector('.results-table');
 
+// 1.2. PADDLE
+
 const paddleWidth = 60;
 const paddleHeight = 10;
 let paddleX = (canvas.width - paddleWidth) / 2;
+
+let isLeftPressed = false;
+let isRightPressed = false;
+
+// 1.3. BALL
 
 const ballRadius = 10;
 let x = canvas.width / 2;
@@ -24,8 +35,7 @@ let cosA = (2) ** (1 / 2) / 2;
 let dx = ballSpeed * sinA;
 let dy = -ballSpeed * cosA;
 
-let isLeftPressed = false;
-let isRightPressed = false;
+// 1.4. BRICKS
 
 const brickRows = 5;
 const brickColumns = 5;
@@ -45,12 +55,17 @@ for (let col = 0; col < brickColumns; col++) {
     }
 }
 
+// 1.5. SERVICE VARIABLES
+
+let score = 0;
+
+let lives = 3;
+
 let isPaused = false;
 
 let onGame = false;
 
-let score = 0;
-let lives = 3;
+// 1.6. SCORE TABLE FORMATION
 
 const maxTableSize = 10;
 
@@ -63,8 +78,6 @@ if (localStorage.length === 0) {
 let structuredTable = [];
 
 let isRecord = false;
-
-
 
 // zero iteration
 let itemData = localStorage.getItem(localStorage.key(0)).split(';');
@@ -118,6 +131,10 @@ for (let i = 0; i < structuredTable.length; i++) {
     resultsTable.append(tableItem);
 }
 
+// 2. FUNCTIONS
+
+// 2.1. DRAW FUNCTIONS
+
 const drawPaddle = () => {
     ctx.beginPath();
     ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
@@ -161,7 +178,6 @@ const drawLives = () => {
 }
 
 const blinking = () => {
-    // ctx.clearRect(x - ballRadius, y - ballRadius, 2 * ballRadius, 2 * ballRadius);
     ctx.clearRect(0, 20, canvas.width, canvas.height - 20);
     ctx.clearRect(400, 0, 100, 20);
     setTimeout(() => {
@@ -206,7 +222,6 @@ const draw = () => {
                 drawLives();
     
                 isPaused = true;
-                // modalText.innerHTML = 'YOU FAILED!';
                 modalText.innerHTML = `Your score: ${score}`;
                 modal.classList.remove('disabled');
     
@@ -240,17 +255,12 @@ const draw = () => {
                 paddleX = (canvas.width - paddleWidth) / 2;
 
                 setTimeout(draw, 1000);
-                // draw();
             }
-            
-            
         }, 3000);
 
         if (isPaused) {
             return 0;
         }
-
-        
     }
 
     paddleContact();
@@ -269,6 +279,8 @@ const draw = () => {
         requestAnimationFrame(draw);
     }
 }
+
+// 2.2. COLLISION FUNCTIONS
 
 const paddleContact = () => {
     if ((paddleX < x + ballRadius) && (paddleX + paddleWidth > x - ballRadius)) {
@@ -342,18 +354,11 @@ const collisionDetection = () => {
 
                     score++;
                     if (score % (brickRows * brickColumns) === 0) {
-                        // dx = 0;
-                        // dy = 0;
-
-                        // modalText.innerHTML = 'YOU WIN!';
-                        // modal.classList.remove('disabled');
-
                         for (let col = 0; col < brickColumns; col++) {
                             for (let row = 0; row < brickRows; row++) {
                                 bricks[col][row].status = 1;
                             }
                         }
-
                         x = canvas.width / 2;
                         y = canvas.height - paddleHeight - ballRadius;
 
@@ -367,6 +372,8 @@ const collisionDetection = () => {
         }
     }
 }
+
+// 2.3. HANDLER FUNCTIONS
 
 const keyDownHandler = (e) => {
     if (e.keyCode === 37 || e.keyCode === 65) {
@@ -400,6 +407,18 @@ const keyUpHandler = (e) => {
         isRightPressed = false;
     }
 }
+
+nameInput.oninput = (e) => {
+    if (e.data !== ';') {
+        if (nameInput.value === '') {
+            tryAgainButton.disabled = true;
+        } else {
+            tryAgainButton.disabled = false;
+        }
+    }
+}
+
+// 2.4. SERVICE FUNCTIONS
 
 const reload = () => {
     if (isRecord) {
@@ -435,16 +454,6 @@ const reload = () => {
 
     document.location.reload();
     clearInterval(interval);
-}
-
-nameInput.oninput = (e) => {
-    if (e.data !== ';') {
-        if (nameInput.value === '') {
-            tryAgainButton.disabled = true;
-        } else {
-            tryAgainButton.disabled = false;
-        }
-    }
 }
 
 document.addEventListener('keydown', keyDownHandler);

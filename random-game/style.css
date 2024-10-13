@@ -2,6 +2,8 @@ html {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* HEADER */
+
 .header {
     text-align: center;
     padding: 15px;
@@ -10,12 +12,13 @@ html {
     background-color: #f5af36;
 }
 
+/* MAIN */
+
 .main {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100vw;
-    /* height: 100vh; */
     gap: 40px;
     flex-wrap: wrap;
     padding: 20px 0px;
@@ -30,16 +33,18 @@ html {
     flex-shrink: 0;
 }
 
-.manual {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;  
-}
-
 .chapter-main-heading {
     text-align: center;
     font-size: 50px;
     font-weight: bold;
+}
+
+/* MAIN -> MANUAL */
+
+.manual {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;  
 }
 
 .manual-heading {
@@ -61,6 +66,20 @@ html {
     font-size: 20px;
 }
 
+.keyboard-key {
+    background-color: rgb(170, 170, 170);
+    width: 80px;
+    height: 80px;
+    color: white;
+    font-weight: bold;
+    font-size: 35px;
+    box-sizing: border-box;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+/* MAIN -> CANVAS */
+
 .canvas-wrapper {
     position: relative;
     flex-shrink: 0;
@@ -69,6 +88,8 @@ html {
 .canvas {
     background-color: #eee;
 }
+
+/* MAIN -> RESULTS TABLE */
 
 .results-table {
     display: flex;
@@ -88,47 +109,7 @@ html {
     overflow: hidden;
 }
 
-.footer {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    font-size: 24px;
-    font-weight: bold;
-    box-sizing: border-box;
-    background-color: #f5af36;
-    padding: 10px;
-    /* position: absolute;
-    left: 0;
-    bottom: 0; */
-    width: 100%;
-}
-
-.github-link {
-    text-decoration: none;
-    color: black;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-    transition: 0.5s;
-}
-
-.github-link path{
-    fill: black;
-    transition: 0.5s;
-}
-
-.rs-link {
-    width: 60px;
-}
-
-.github-link:hover {
-    color: white;
-}
-
-.github-link:hover path{
-    fill: white;
-}
+/* MAIN -> MODAL */
 
 .modal-wrapper {
     background-color: rgba(0, 0, 0, 0.5);
@@ -140,6 +121,10 @@ html {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.modal-wrapper.disabled {
+    display: none;
 }
 
 .modal {
@@ -199,9 +184,7 @@ html {
     cursor: default;
 }
 
-.modal-wrapper.disabled {
-    display: none;
-}
+/* MAIN -> PAUSE & START MODALS */
 
 .pause {
     background-color: rgba(0, 0, 0, 0.5);
@@ -245,23 +228,50 @@ html {
     display: none;
 }
 
-.keyboard-key {
-    background-color: rgb(170, 170, 170);
-    width: 80px;
-    height: 80px;
-    color: white;
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 24px;
     font-weight: bold;
-    font-size: 35px;
     box-sizing: border-box;
-    padding: 5px 10px;
-    border-radius: 10px;
+    background-color: #f5af36;
+    padding: 10px;
+    width: 100%;
 }
 
-@media (min-width: 1580px) {
-    /* .main {
-        height: 100vh;
-    } */
+.github-link {
+    text-decoration: none;
+    color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    transition: 0.5s;
+}
 
+.github-link path{
+    fill: black;
+    transition: 0.5s;
+}
+
+.github-link:hover {
+    color: white;
+}
+
+.github-link:hover path{
+    fill: white;
+}
+
+.rs-link {
+    width: 60px;
+}
+
+/* MEDIA QUERIES */
+
+@media (min-width: 1580px) {
     .footer {
         position: absolute;
         left: 0;
