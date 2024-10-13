@@ -59,6 +59,10 @@ for (let col = 0; col < brickColumns; col++) {
 
 let score = 0;
 
+let scoreFactor = 1;
+
+let deletedBricks = 0;
+
 let lives = 3;
 
 let isPaused = false;
@@ -207,6 +211,8 @@ const draw = () => {
     
     if (x > paddleX && x < paddleX + paddleWidth && y + dy + ballRadius > canvas.height - paddleHeight) {
         dy = -dy;
+
+        scoreFactor = 1;
     }
 
     if (y + dy + ballRadius > canvas.height) {
@@ -244,6 +250,7 @@ const draw = () => {
                         tryAgainButton.disabled = true;
                     }
                 }
+
             } else {
                 x = canvas.width / 2;
                 y = canvas.height - paddleHeight - ballRadius;
@@ -253,6 +260,8 @@ const draw = () => {
                 dy = -ballSpeed * cosA;
     
                 paddleX = (canvas.width - paddleWidth) / 2;
+
+                scoreFactor = 1;
 
                 setTimeout(draw, 1000);
             }
@@ -302,6 +311,8 @@ const paddleContact = () => {
 
             dx = -ballSpeed * sinA;
             dy = -ballSpeed * cosA;
+
+            scoreFactor = 1;
         }
     }
 }
@@ -352,8 +363,11 @@ const collisionDetection = () => {
     
                     brick.status = 0;
 
-                    score++;
-                    if (score % (brickRows * brickColumns) === 0) {
+                    score = score + 10 * scoreFactor;
+                    deletedBricks++;
+                    scoreFactor++;
+
+                    if (deletedBricks % (brickRows * brickColumns) === 0) {
                         for (let col = 0; col < brickColumns; col++) {
                             for (let row = 0; row < brickRows; row++) {
                                 bricks[col][row].status = 1;
@@ -366,6 +380,8 @@ const collisionDetection = () => {
                         cosA = (2) ** (1 / 2) / 2;
                         dx = ballSpeed * sinA;
                         dy = -ballSpeed * cosA;
+
+                        scoreFactor = 1;
                     }
                 }
             }
